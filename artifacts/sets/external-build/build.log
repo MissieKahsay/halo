@@ -1,0 +1,38 @@
+$ .venv/bin/python -m testwriter.external --source HumanEvalPlus-v0.1.10.jsonl.gz (sha256 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101) --out runs/sets/external-build/external.jsonl  # at 4132ee1, Python 3.13.15
+HumanEval/2: float answer: a probe's answer is or holds a float
+HumanEval/4: float answer: a probe's answer is or holds a float
+HumanEval/11: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/15: near the time limit: a call took between 0.05 s and 3 s when measured
+HumanEval/16: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/20: float answer: a probe's answer is or holds a float
+HumanEval/21: float answer: a probe's answer is or holds a float
+HumanEval/23: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/27: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/28: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/29: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/30: float answer: a probe's answer is or holds a float
+HumanEval/31: near the time limit: a call took between 0.05 s and 3 s when measured
+HumanEval/32: too few probes: 0 probe inputs, fewer than 20
+HumanEval/33: float answer: a probe's answer is or holds a float
+HumanEval/34: float answer: a probe's answer is or holds a float
+HumanEval/35: float answer: a probe's answer is or holds a float
+HumanEval/36: near the time limit: a call took between 0.05 s and 3 s when measured
+HumanEval/37: float answer: a probe's answer is or holds a float
+HumanEval/39: too few probes: 12 probe inputs, fewer than 20
+HumanEval/42: float answer: a probe's answer is or holds a float
+HumanEval/45: float answer: a probe's answer is or holds a float
+HumanEval/47: float answer: a probe's answer is or holds a float
+HumanEval/58: float answer: a probe's answer is or holds a float
+HumanEval/59: near the time limit: a call took between 0.05 s and 3 s when measured
+HumanEval/62: float answer: a probe's answer is or holds a float
+HumanEval/66: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/71: float answer: a probe's answer is or holds a float
+HumanEval/86: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/91: no mutant: external {}: no mutant differs from the reference on a probe input
+HumanEval/130: float answer: a probe's answer is or holds a float
+HumanEval/137: float answer: a probe's answer is or holds a float
+HumanEval/139: sandbox fails: local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/json/encoder.py", line 398, in _iterencode_dict
+    yield _intstr(value)
+          ~~~~~~~^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+

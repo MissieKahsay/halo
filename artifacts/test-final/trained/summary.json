@@ -1,0 +1,73 @@
+{
+  "model": "m",
+  "items": "/mnt/halo/evals/test-final/missiekahsay_gpt-oss-20b-testwriter/test.jsonl",
+  "items_sha256": "7a10c06733b8324c6409df2325a71f054206442adb7a082f4c1c8ec46948d05e",
+  "n_items": 297,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "base_url": "http://localhost:8000/v1",
+  "elapsed_s": 622.6,
+  "mean": {
+    "strict": 0.7832,
+    "kill": 0.8573,
+    "precision": 0.9721,
+    "reward": 0.8384,
+    "format_ok": 0.9865
+  },
+  "seed_stdev": {
+    "strict": 0.013,
+    "kill": 0.011,
+    "precision": 0.0073,
+    "reward": 0.0116,
+    "format_ok": 0.0101
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.7982794612794613,
+      "kill": 0.869996632996633,
+      "precision": 0.9754084175084176,
+      "reward": 0.8517121212121213,
+      "format_ok": 0.9865319865319865
+    },
+    "1": {
+      "strict": 0.7750471380471381,
+      "kill": 0.8511414141414142,
+      "precision": 0.9638040404040404,
+      "reward": 0.8313973063973064,
+      "format_ok": 0.9764309764309764
+    },
+    "2": {
+      "strict": 0.7763939393939394,
+      "kill": 0.8508047138047138,
+      "precision": 0.9772124579124579,
+      "reward": 0.8319609427609428,
+      "format_ok": 0.9966329966329966
+    }
+  },
+  "strict_by_family": {
+    "bucket": 0.921,
+    "compare_versions": 0.8852,
+    "dedupe_by": 0.8802,
+    "longest_run": 0.8506,
+    "mask_digits": 0.7926,
+    "mixed_fraction": 0.858,
+    "page_bounds": 0.916,
+    "parse_clock": 0.6391,
+    "parse_ranges": 0.7235,
+    "title_case": 0.7247,
+    "week_number": 0.4247
+  },
+  "truncated_share": 0.0101,
+  "mixed_group_share": 0.67,
+  "best_of_n_reward": 0.9024,
+  "mean_completion_tokens": 4575.6
+}

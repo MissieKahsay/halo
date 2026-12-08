@@ -1,0 +1,612 @@
+{
+ "python": "3.12.13",
+ "host": {
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpus": 18,
+  "load_start": [
+   19.04,
+   15.88,
+   16.85
+  ],
+  "load_end": [
+   10.76,
+   20.16,
+   19.97
+  ]
+ },
+ "modules": {
+  "textwrap": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+  "shlex": "f927227de5ba5b1b2bdd75e3d9c8cb72b602b3bba3cc8edbf8fb554de0dc1fd7",
+  "string": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+  "posixpath": "03825681086638649a43480954f7f6a16b4da3bd41ece956864ae96e4f795cd9",
+  "genericpath": "2b0b35d2206778af4081cf81dd9b513876e72c35a55bec941402e1fa62b1f1aa",
+  "fnmatch": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+  "calendar": "0010004d32c694e4afa554db2434952040819c09c438e88d465dcf6d9fb63718",
+  "bisect": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999",
+  "heapq": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+  "html": "923d82d821e75e8d235392c10c145ab8587927b3faf9c952bbd48081eebd8522",
+  "difflib": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7",
+  "urllib.parse": "e6af7f475262f1de335bb2e41e26adb94d6103977cf5fe1ddc430dc6a3b1623f",
+  "email.utils": "65d259aded3b7d29609d320decdb59cb0a0f7f0e5c453e1d3c380e8a4a5d61c9",
+  "statistics": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+ },
+ "left_out_by_name": {
+  "posixpath.exists": "reads the file system, the environment or the current directory",
+  "posixpath.lexists": "reads the file system, the environment or the current directory",
+  "posixpath.isdir": "reads the file system, the environment or the current directory",
+  "posixpath.isfile": "reads the file system, the environment or the current directory",
+  "posixpath.islink": "reads the file system, the environment or the current directory",
+  "posixpath.ismount": "reads the file system, the environment or the current directory",
+  "posixpath.getsize": "reads the file system, the environment or the current directory",
+  "posixpath.getmtime": "reads the file system, the environment or the current directory",
+  "posixpath.getatime": "reads the file system, the environment or the current directory",
+  "posixpath.getctime": "reads the file system, the environment or the current directory",
+  "posixpath.samefile": "reads the file system, the environment or the current directory",
+  "posixpath.sameopenfile": "reads the file system, the environment or the current directory",
+  "posixpath.samestat": "reads the file system, the environment or the current directory",
+  "posixpath.expanduser": "reads the file system, the environment or the current directory",
+  "posixpath.expandvars": "reads the file system, the environment or the current directory",
+  "posixpath.abspath": "reads the file system, the environment or the current directory",
+  "posixpath.realpath": "reads the file system, the environment or the current directory",
+  "posixpath.relpath": "reads the file system, the environment or the current directory",
+  "genericpath.exists": "reads the file system",
+  "genericpath.isdir": "reads the file system",
+  "genericpath.isfile": "reads the file system",
+  "genericpath.islink": "reads the file system",
+  "genericpath.getsize": "reads the file system",
+  "genericpath.getmtime": "reads the file system",
+  "genericpath.getatime": "reads the file system",
+  "genericpath.getctime": "reads the file system",
+  "genericpath.samefile": "reads the file system",
+  "genericpath.sameopenfile": "reads the file system",
+  "genericpath.samestat": "reads the file system",
+  "email.utils.formatdate": "reads the clock or the host",
+  "email.utils.localtime": "reads the clock or the host",
+  "email.utils.make_msgid": "reads the clock or the host",
+  "calendar.prmonth": "prints or sets module state",
+  "calendar.prcal": "prints or sets module state",
+  "calendar.setfirstweekday": "prints or sets module state",
+  "difflib.diff_bytes": "takes only bytes and a callable",
+  "urllib.parse.quote_from_bytes": "takes only bytes",
+  "email.utils.format_datetime": "takes only a datetime"
+ },
+ "attempted": 89,
+ "items": 62,
+ "excluded": {
+  "not self-contained": 1,
+  "too few probes": 13,
+  "no mutant": 1,
+  "writes to standard output": 1,
+  "float answer": 11
+ },
+ "functions": [
+  {
+   "name": "bisect.bisect_left",
+   "seed": 5000000,
+   "item": "stdlib-bisect.bisect_left"
+  },
+  {
+   "name": "bisect.bisect_right",
+   "seed": 5000001,
+   "item": "stdlib-bisect.bisect_right"
+  },
+  {
+   "name": "bisect.insort_left",
+   "seed": 5000002,
+   "item": "stdlib-bisect.insort_left"
+  },
+  {
+   "name": "bisect.insort_right",
+   "seed": 5000003,
+   "item": "stdlib-bisect.insort_right"
+  },
+  {
+   "name": "calendar.isleap",
+   "seed": 5000004,
+   "item": "stdlib-calendar.isleap"
+  },
+  {
+   "name": "calendar.leapdays",
+   "seed": 5000005,
+   "item": "stdlib-calendar.leapdays"
+  },
+  {
+   "name": "calendar.monthrange",
+   "seed": 5000006,
+   "excluded": [
+    "not self-contained",
+    "reads FEBRUARY, bound nowhere in the module"
+   ]
+  },
+  {
+   "name": "calendar.timegm",
+   "seed": 5000007,
+   "item": "stdlib-calendar.timegm"
+  },
+  {
+   "name": "calendar.weekday",
+   "seed": 5000008,
+   "item": "stdlib-calendar.weekday"
+  },
+  {
+   "name": "difflib.IS_CHARACTER_JUNK",
+   "seed": 5000009,
+   "item": "stdlib-difflib.IS_CHARACTER_JUNK"
+  },
+  {
+   "name": "difflib.IS_LINE_JUNK",
+   "seed": 5000010,
+   "excluded": [
+    "too few probes",
+    "12 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "difflib.context_diff",
+   "seed": 5000011,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "difflib.get_close_matches",
+   "seed": 5000012,
+   "item": "stdlib-difflib.get_close_matches"
+  },
+  {
+   "name": "difflib.ndiff",
+   "seed": 5000013,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "difflib.restore",
+   "seed": 5000014,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "difflib.unified_diff",
+   "seed": 5000015,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "email.utils.decode_params",
+   "seed": 5000016,
+   "item": "stdlib-email.utils.decode_params"
+  },
+  {
+   "name": "email.utils.decode_rfc2231",
+   "seed": 5000017,
+   "excluded": [
+    "too few probes",
+    "8 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "email.utils.encode_rfc2231",
+   "seed": 5000018,
+   "item": "stdlib-email.utils.encode_rfc2231"
+  },
+  {
+   "name": "email.utils.formataddr",
+   "seed": 5000019,
+   "item": "stdlib-email.utils.formataddr"
+  },
+  {
+   "name": "email.utils.getaddresses",
+   "seed": 5000020,
+   "item": "stdlib-email.utils.getaddresses"
+  },
+  {
+   "name": "email.utils.parseaddr",
+   "seed": 5000021,
+   "excluded": [
+    "too few probes",
+    "14 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "email.utils.unquote",
+   "seed": 5000022,
+   "excluded": [
+    "too few probes",
+    "9 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "fnmatch.filter",
+   "seed": 5000023,
+   "item": "stdlib-fnmatch.filter"
+  },
+  {
+   "name": "fnmatch.fnmatch",
+   "seed": 5000024,
+   "item": "stdlib-fnmatch.fnmatch"
+  },
+  {
+   "name": "fnmatch.fnmatchcase",
+   "seed": 5000025,
+   "item": "stdlib-fnmatch.fnmatchcase"
+  },
+  {
+   "name": "fnmatch.translate",
+   "seed": 5000026,
+   "item": "stdlib-fnmatch.translate"
+  },
+  {
+   "name": "genericpath.commonprefix",
+   "seed": 5000027,
+   "item": "stdlib-genericpath.commonprefix"
+  },
+  {
+   "name": "heapq.heapify",
+   "seed": 5000028,
+   "item": "stdlib-heapq.heapify"
+  },
+  {
+   "name": "heapq.heappop",
+   "seed": 5000029,
+   "item": "stdlib-heapq.heappop"
+  },
+  {
+   "name": "heapq.heappush",
+   "seed": 5000030,
+   "item": "stdlib-heapq.heappush"
+  },
+  {
+   "name": "heapq.heappushpop",
+   "seed": 5000031,
+   "item": "stdlib-heapq.heappushpop"
+  },
+  {
+   "name": "heapq.heapreplace",
+   "seed": 5000032,
+   "item": "stdlib-heapq.heapreplace"
+  },
+  {
+   "name": "heapq.merge",
+   "seed": 5000033,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "heapq.nlargest",
+   "seed": 5000034,
+   "item": "stdlib-heapq.nlargest"
+  },
+  {
+   "name": "heapq.nsmallest",
+   "seed": 5000035,
+   "item": "stdlib-heapq.nsmallest"
+  },
+  {
+   "name": "html.escape",
+   "seed": 5000036,
+   "item": "stdlib-html.escape"
+  },
+  {
+   "name": "html.unescape",
+   "seed": 5000037,
+   "item": "stdlib-html.unescape"
+  },
+  {
+   "name": "posixpath.basename",
+   "seed": 5000038,
+   "item": "stdlib-posixpath.basename"
+  },
+  {
+   "name": "posixpath.commonpath",
+   "seed": 5000039,
+   "item": "stdlib-posixpath.commonpath"
+  },
+  {
+   "name": "posixpath.dirname",
+   "seed": 5000040,
+   "item": "stdlib-posixpath.dirname"
+  },
+  {
+   "name": "posixpath.isabs",
+   "seed": 5000041,
+   "item": "stdlib-posixpath.isabs"
+  },
+  {
+   "name": "posixpath.isjunction",
+   "seed": 5000042,
+   "item": "stdlib-posixpath.isjunction"
+  },
+  {
+   "name": "posixpath.join",
+   "seed": 5000043,
+   "item": "stdlib-posixpath.join"
+  },
+  {
+   "name": "posixpath.normcase",
+   "seed": 5000044,
+   "excluded": [
+    "no mutant",
+    "external {}: no mutant differs from the reference on a probe input"
+   ]
+  },
+  {
+   "name": "posixpath.split",
+   "seed": 5000045,
+   "item": "stdlib-posixpath.split"
+  },
+  {
+   "name": "posixpath.splitdrive",
+   "seed": 5000046,
+   "item": "stdlib-posixpath.splitdrive"
+  },
+  {
+   "name": "posixpath.splitroot",
+   "seed": 5000047,
+   "item": "stdlib-posixpath.splitroot"
+  },
+  {
+   "name": "shlex.join",
+   "seed": 5000048,
+   "item": "stdlib-shlex.join"
+  },
+  {
+   "name": "shlex.quote",
+   "seed": 5000049,
+   "item": "stdlib-shlex.quote"
+  },
+  {
+   "name": "shlex.split",
+   "seed": 5000050,
+   "excluded": [
+    "writes to standard output",
+    "its closure calls print"
+   ]
+  },
+  {
+   "name": "statistics.correlation",
+   "seed": 5000051,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "statistics.covariance",
+   "seed": 5000052,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "statistics.fmean",
+   "seed": 5000053,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.geometric_mean",
+   "seed": 5000054,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.harmonic_mean",
+   "seed": 5000055,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.linear_regression",
+   "seed": 5000056,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "statistics.mean",
+   "seed": 5000057,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.median",
+   "seed": 5000058,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.median_grouped",
+   "seed": 5000059,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.median_high",
+   "seed": 5000060,
+   "item": "stdlib-statistics.median_high"
+  },
+  {
+   "name": "statistics.median_low",
+   "seed": 5000061,
+   "item": "stdlib-statistics.median_low"
+  },
+  {
+   "name": "statistics.mode",
+   "seed": 5000062,
+   "item": "stdlib-statistics.mode"
+  },
+  {
+   "name": "statistics.multimode",
+   "seed": 5000063,
+   "item": "stdlib-statistics.multimode"
+  },
+  {
+   "name": "statistics.pstdev",
+   "seed": 5000064,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.pvariance",
+   "seed": 5000065,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.quantiles",
+   "seed": 5000066,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.stdev",
+   "seed": 5000067,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "statistics.variance",
+   "seed": 5000068,
+   "excluded": [
+    "float answer",
+    "a probe's answer is or holds a float"
+   ]
+  },
+  {
+   "name": "string.capwords",
+   "seed": 5000069,
+   "item": "stdlib-string.capwords"
+  },
+  {
+   "name": "textwrap.dedent",
+   "seed": 5000070,
+   "item": "stdlib-textwrap.dedent"
+  },
+  {
+   "name": "textwrap.fill",
+   "seed": 5000071,
+   "item": "stdlib-textwrap.fill"
+  },
+  {
+   "name": "textwrap.indent",
+   "seed": 5000072,
+   "item": "stdlib-textwrap.indent"
+  },
+  {
+   "name": "textwrap.shorten",
+   "seed": 5000073,
+   "item": "stdlib-textwrap.shorten"
+  },
+  {
+   "name": "textwrap.wrap",
+   "seed": 5000074,
+   "item": "stdlib-textwrap.wrap"
+  },
+  {
+   "name": "urllib.parse.parse_qs",
+   "seed": 5000075,
+   "item": "stdlib-urllib.parse.parse_qs"
+  },
+  {
+   "name": "urllib.parse.parse_qsl",
+   "seed": 5000076,
+   "item": "stdlib-urllib.parse.parse_qsl"
+  },
+  {
+   "name": "urllib.parse.quote",
+   "seed": 5000077,
+   "item": "stdlib-urllib.parse.quote"
+  },
+  {
+   "name": "urllib.parse.quote_plus",
+   "seed": 5000078,
+   "item": "stdlib-urllib.parse.quote_plus"
+  },
+  {
+   "name": "urllib.parse.unquote",
+   "seed": 5000079,
+   "item": "stdlib-urllib.parse.unquote"
+  },
+  {
+   "name": "urllib.parse.unquote_plus",
+   "seed": 5000080,
+   "item": "stdlib-urllib.parse.unquote_plus"
+  },
+  {
+   "name": "urllib.parse.unquote_to_bytes",
+   "seed": 5000081,
+   "excluded": [
+    "too few probes",
+    "0 probe inputs, fewer than 20"
+   ]
+  },
+  {
+   "name": "urllib.parse.urldefrag",
+   "seed": 5000082,
+   "item": "stdlib-urllib.parse.urldefrag"
+  },
+  {
+   "name": "urllib.parse.urlencode",
+   "seed": 5000083,
+   "item": "stdlib-urllib.parse.urlencode"
+  },
+  {
+   "name": "urllib.parse.urljoin",
+   "seed": 5000084,
+   "item": "stdlib-urllib.parse.urljoin"
+  },
+  {
+   "name": "urllib.parse.urlparse",
+   "seed": 5000085,
+   "item": "stdlib-urllib.parse.urlparse"
+  },
+  {
+   "name": "urllib.parse.urlsplit",
+   "seed": 5000086,
+   "item": "stdlib-urllib.parse.urlsplit"
+  },
+  {
+   "name": "urllib.parse.urlunparse",
+   "seed": 5000087,
+   "item": "stdlib-urllib.parse.urlunparse"
+  },
+  {
+   "name": "urllib.parse.urlunsplit",
+   "seed": 5000088,
+   "item": "stdlib-urllib.parse.urlunsplit"
+  }
+ ],
+ "items_sha256": "78eaeb024897553ef2fafa59c036a8d4f565c637581c6ce66bc6ba74512908e5"
+}

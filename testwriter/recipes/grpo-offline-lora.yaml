@@ -1,0 +1,74 @@
+# gpt-oss-20b, offline GRPO with LoRA: stage 2 of 2 (Halo 1.3.0, one B200), from the stage-1 SFT model.
+# Each row is one group: a train prompt, every reply the policy gave it (8 seeds), and each reply's strict score on
+# its own item as the reward (`python -m testwriter.sft groups`). Groups whose rewards are all equal are left out
+# by the builder: they carry no advantage.
+#
+# Its last save, checkpoint-371, is the submitted model: missiekahsay/gpt-oss-20b-testwriter.
+#
+# Alone, it trains from the published stage-1 model the groups were sampled from:
+#   halo launch grpo/offline testwriter/recipes/grpo-offline-lora.yaml
+# train.sh runs it the same way, after retraining stage 1 from the base: the groups are that model's samples.
+# infra/modal_train.py --method grpo ran it on Modal with the same groups from a Volume in place of the dataset line.
+# Settings follow Halo's gpt-oss recipes (examples/grpo/offline/gptoss, examples/grpo/environmental/gptoss) except
+# where a comment says otherwise.
+
+# --- Model ---
+# The stage-1 model, merged BF16 with live sinks.
+model_name_or_path: missiekahsay/gpt-oss-20b-testwriter-sft
+attn_implementation: flash_attention_4   # carries the live sinks
+reset_sinks: false                       # train with the sinks vLLM serves, as every SFT run here does
+model_init_kwargs:
+  output_router_logits: true
+moe_balancing: none                      # an aux loss never enters a policy-gradient loss; Halo refuses it here
+expert_parallel_size: 1
+
+# --- Data ---
+dataset:
+- missiekahsay/testwriter-train:grpo
+test_size: 0.02
+reasoning_effort_field: reasoning_effort
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja   # the template the judged eval serves with
+force_chat_template: true
+max_prompt_length: 1024                  # the prompts render to about 600 tokens
+max_completion_length: 12288             # above the 99.9th percentile of the replies; a longer one is cut, unrewarded at its end
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+policy_gradient_formulation: prob_weighted
+initial_min_log_prob: -1.0               # near minus the SFT loss on the policy's own replies (0.88), as Halo advises
+min_log_prob: -3.0
+use_chunked_grpo_logprobs: true          # the 201k vocabulary over 12k-token replies is too large a logits plane
+
+# --- LoRA (as the SFT recipe) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
+merge_expert_lora_on_save: true
+
+# --- Schedule ---
+num_train_epochs: 1
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32          # 32 replies a step: groups weigh nearly alike (Halo's offline GRPO notes)
+gradient_checkpointing: true
+learning_rate: 2.0e-5                    # Halo's full fine-tunes run 5e-6; LoRA takes more
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- Saving and logging ---
+output_dir: /tmp/testwriter/grpo         # outside the repository; train.sh sets it
+save_strategy: steps
+save_steps: 0.5                          # halfway and at the end
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 0.5
+logging_steps: 5
+report_to: none
+remove_unused_columns: false
+dataloader_drop_last: true

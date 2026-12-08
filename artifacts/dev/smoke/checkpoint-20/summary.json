@@ -1,0 +1,71 @@
+{
+  "model": "/mnt/halo/checkpoints/smoke/checkpoint-20",
+  "items": "runs/sets/dev.jsonl",
+  "items_sha256": "0e7a8025a64309956e055dba833067979fa5806d580cfce97162c2118b61c1ad",
+  "n_items": 165,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "elapsed_s": 546.7,
+  "mean": {
+    "strict": 0.2349,
+    "kill": 0.7178,
+    "precision": 0.7702,
+    "reward": 0.4861,
+    "format_ok": 0.9919
+  },
+  "seed_stdev": {
+    "strict": 0.0052,
+    "kill": 0.0093,
+    "precision": 0.0078,
+    "reward": 0.0043,
+    "format_ok": 0.0035
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.23393939393939395,
+      "kill": 0.7212121212121212,
+      "precision": 0.7703527272727273,
+      "reward": 0.4831763636363636,
+      "format_ok": 0.9939393939393939
+    },
+    "1": {
+      "strict": 0.2406060606060606,
+      "kill": 0.7248484848484849,
+      "precision": 0.7623430303030303,
+      "reward": 0.48416969696969697,
+      "format_ok": 0.9878787878787879
+    },
+    "2": {
+      "strict": 0.23030303030303031,
+      "kill": 0.7072727272727273,
+      "precision": 0.7780078787878788,
+      "reward": 0.4910969696969697,
+      "format_ok": 0.9939393939393939
+    }
+  },
+  "strict_by_family": {
+    "bucket": 0.15,
+    "dedupe_by": 0.0,
+    "longest_run": 0.05,
+    "mask_digits": 0.0833,
+    "mixed_fraction": 0.5933,
+    "page_bounds": 0.8556,
+    "parse_clock": 0.4217,
+    "parse_ranges": 0.5167,
+    "title_case": 0.0733,
+    "week_number": 0.0567
+  },
+  "truncated_share": 0.0,
+  "mixed_group_share": 0.9758,
+  "best_of_n_reward": 0.649,
+  "mean_completion_tokens": 1927.8
+}

@@ -1,0 +1,69 @@
+{
+  "model": "m",
+  "items": "/mnt/halo/evals/external/missiekahsay_gpt-oss-20b-testwriter/items.jsonl",
+  "items_sha256": "b31795ee55004690eab9ebb6b946b93e5bd0df9f90523deadc797c00c70c532d",
+  "n_items": 131,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "base_url": "http://localhost:8000/v1",
+  "elapsed_s": 208.7,
+  "mean": {
+    "strict": 0.8295,
+    "kill": 0.9137,
+    "precision": 0.9361,
+    "reward": 0.8819,
+    "format_ok": 0.9898
+  },
+  "seed_stdev": {
+    "strict": 0.0139,
+    "kill": 0.0201,
+    "precision": 0.0159,
+    "reward": 0.0175,
+    "format_ok": 0.0044
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.8442374045801527,
+      "kill": 0.9366038167938932,
+      "precision": 0.9543236641221374,
+      "reward": 0.9012091603053435,
+      "format_ok": 0.9923664122137404
+    },
+    "1": {
+      "strict": 0.8165671755725191,
+      "kill": 0.8988404580152671,
+      "precision": 0.9252893129770993,
+      "reward": 0.8671648854961832,
+      "format_ok": 0.9923664122137404
+    },
+    "2": {
+      "strict": 0.8276625954198473,
+      "kill": 0.9056977099236642,
+      "precision": 0.928706106870229,
+      "reward": 0.8772671755725191,
+      "format_ok": 0.9847328244274809
+    }
+  },
+  "strict_by_family": {
+    "external": 0.8295
+  },
+  "truncated_share": 0.0,
+  "mixed_group_share": 0.4351,
+  "best_of_n_reward": 0.9529,
+  "mean_completion_tokens": 3255.9,
+  "rescored": {
+    "from": "artifacts/humanevalplus/missiekahsay_gpt-oss-20b-testwriter",
+    "rule": "cases outside the contract set aside (post hoc)"
+  },
+  "outside_cases": 576,
+  "replies_with_outside": 297
+}

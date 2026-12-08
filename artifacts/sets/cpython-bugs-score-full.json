@@ -1,0 +1,289 @@
+{
+ "primary": {
+  "base": {
+   "items_with_an_all_correct_reply": 4,
+   "all_correct_replies": 7,
+   "caught": 0.25,
+   "ci95_items": [
+    0.0,
+    0.75
+   ]
+  },
+  "trained": {
+   "items_with_an_all_correct_reply": 4,
+   "all_correct_replies": 7,
+   "caught": 0.25,
+   "ci95_items": [
+    0.0,
+    0.75
+   ]
+  },
+  "paired_items": 4,
+  "delta": 0.0,
+  "delta_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "secondary_strict": {
+  "items": 8,
+  "bugs": 24,
+  "replies": 24,
+  "base": {
+   "strict": 0.08333333333333333,
+   "ci95_items": [
+    0.0,
+    0.25
+   ]
+  },
+  "trained": {
+   "strict": 0.08333333333333333,
+   "ci95_items": [
+    0.0,
+    0.25
+   ]
+  },
+  "delta": 0.0,
+  "delta_ci95": [
+   0.0,
+   0.0
+  ],
+  "items_better": 0,
+  "items_worse": 0
+ },
+ "per_item": {
+  "stdlib-calendar.weekday": {
+   "bugs": 1,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 2
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 2
+   }
+  },
+  "stdlib-email.utils.getaddresses": {
+   "bugs": 3,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     2,
+     0
+    ],
+    "all_correct_replies": 0
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     3,
+     1,
+     1
+    ],
+    "all_correct_replies": 0
+   }
+  },
+  "stdlib-fnmatch.translate": {
+   "bugs": 6,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 0
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     2,
+     0,
+     0
+    ],
+    "all_correct_replies": 0
+   }
+  },
+  "stdlib-textwrap.dedent": {
+   "bugs": 1,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 2
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 1
+   }
+  },
+  "stdlib-urllib.parse.parse_qsl": {
+   "bugs": 2,
+   "base": {
+    "caught_strict": [
+     0,
+     2,
+     2
+    ],
+    "caught_any": [
+     2,
+     2,
+     2
+    ],
+    "all_correct_replies": 2
+   },
+   "trained": {
+    "caught_strict": [
+     2,
+     0,
+     2
+    ],
+    "caught_any": [
+     2,
+     2,
+     2
+    ],
+    "all_correct_replies": 2
+   }
+  },
+  "stdlib-urllib.parse.urljoin": {
+   "bugs": 5,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     1,
+     1
+    ],
+    "all_correct_replies": 0
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     1,
+     1,
+     1
+    ],
+    "all_correct_replies": 0
+   }
+  },
+  "stdlib-urllib.parse.urlsplit": {
+   "bugs": 3,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 0
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 0
+   }
+  },
+  "stdlib-urllib.parse.urlunsplit": {
+   "bugs": 3,
+   "base": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 1
+   },
+   "trained": {
+    "caught_strict": [
+     0,
+     0,
+     0
+    ],
+    "caught_any": [
+     0,
+     0,
+     0
+    ],
+    "all_correct_replies": 2
+   }
+  }
+ },
+ "bugs_sha256": "2937f2e07c713cd68a369fab1f3fbea829c71fafa615461667bfac91e3d62090"
+}

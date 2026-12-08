@@ -1,0 +1,72 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "items": "runs/sets/test.jsonl",
+  "items_sha256": "7a10c06733b8324c6409df2325a71f054206442adb7a082f4c1c8ec46948d05e",
+  "n_items": 297,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "elapsed_s": 912.3,
+  "mean": {
+    "strict": 0.4253,
+    "kill": 0.4633,
+    "precision": 0.5164,
+    "reward": 0.4536,
+    "format_ok": 0.5286
+  },
+  "seed_stdev": {
+    "strict": 0.0141,
+    "kill": 0.007,
+    "precision": 0.0088,
+    "reward": 0.0043,
+    "format_ok": 0.0034
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.4136925925925926,
+      "kill": 0.47126835016835017,
+      "precision": 0.5205626262626263,
+      "reward": 0.45698518518518516,
+      "format_ok": 0.531986531986532
+    },
+    "1": {
+      "strict": 0.42124949494949493,
+      "kill": 0.45828653198653196,
+      "precision": 0.5062528619528619,
+      "reward": 0.4488171717171717,
+      "format_ok": 0.5252525252525253
+    },
+    "2": {
+      "strict": 0.44107744107744107,
+      "kill": 0.4602693602693603,
+      "precision": 0.5222461279461279,
+      "reward": 0.454993265993266,
+      "format_ok": 0.5286195286195287
+    }
+  },
+  "strict_by_family": {
+    "bucket": 0.4444,
+    "compare_versions": 0.7073,
+    "dedupe_by": 0.2296,
+    "longest_run": 0.7272,
+    "mask_digits": 0.5506,
+    "mixed_fraction": 0.3519,
+    "page_bounds": 0.584,
+    "parse_clock": 0.4134,
+    "parse_ranges": 0.421,
+    "title_case": 0.2494,
+    "week_number": 0.0
+  },
+  "truncated_share": 0.4792,
+  "mixed_group_share": 0.6734,
+  "best_of_n_reward": 0.6939,
+  "mean_completion_tokens": 13409.3
+}

@@ -1,0 +1,62 @@
+{
+  "model": "/mnt/halo/checkpoints/grpo/checkpoint-371",
+  "items": "runs/sets/code/code-dev.jsonl",
+  "items_sha256": "8d7ad9c22a0d800f7c50535a397ed0d61920a9999c9dfc30130753362a6d5bba",
+  "n_items": 21,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "elapsed_s": 273.1,
+  "mean": {
+    "strict": 0.4921,
+    "kill": 0.8862,
+    "precision": 0.8863,
+    "reward": 0.741,
+    "format_ok": 1.0
+  },
+  "seed_stdev": {
+    "strict": 0.138,
+    "kill": 0.0185,
+    "precision": 0.0238,
+    "reward": 0.0562,
+    "format_ok": 0.0
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.3365095238095238,
+      "kill": 0.8812190476190476,
+      "precision": 0.8681380952380953,
+      "reward": 0.678,
+      "format_ok": 1.0
+    },
+    "1": {
+      "strict": 0.5396809523809524,
+      "kill": 0.8706333333333334,
+      "precision": 0.877547619047619,
+      "reward": 0.7592714285714286,
+      "format_ok": 1.0
+    },
+    "2": {
+      "strict": 0.6,
+      "kill": 0.9066142857142857,
+      "precision": 0.9132666666666667,
+      "reward": 0.785852380952381,
+      "format_ok": 1.0
+    }
+  },
+  "strict_by_family": {
+    "code-dev": 0.4921
+  },
+  "truncated_share": 0.0,
+  "mixed_group_share": 0.7619,
+  "best_of_n_reward": 0.8688,
+  "mean_completion_tokens": 4088.0
+}

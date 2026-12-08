@@ -1,0 +1,11 @@
+{
+ "problems": 164,
+ "items": 131,
+ "left_out": {
+  "float answer": 17,
+  "no mutant": 9,
+  "near the time limit": 4,
+  "too few probes": 2,
+  "sandbox fails": 1
+ }
+}

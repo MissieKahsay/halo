@@ -1,0 +1,68 @@
+# gpt-oss-20b, LoRA SFT on verified test-writing replies: stage 1 of 2 (Halo 1.3.0, one B200).
+# Each row is one chat: system + user (a signature and its contract) + the model's own reasoning (`thinking`) and
+# final JSON test cases (`content`), sampled from gpt-oss-20b and kept only if the task's scorer passed it in full
+# (testwriter/sft.py). Its last save, checkpoint-102, is the stage-1 model: missiekahsay/gpt-oss-20b-testwriter-sft.
+#
+# train.sh runs it inside the public Halo image: halo launch sft testwriter/recipes/sft-lora.yaml
+# infra/modal_train.py ran it on Modal with the same rows from a Volume in place of the dataset line.
+
+# --- Model ---
+# The BF16 mirror, not the MXFP4 release: the adapter must merge into a checkpoint vLLM serves, and Halo merges
+# only onto a BF16 base (human-docs/cookbooks/halo-gpt-oss-cookbook.md).
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001        # the hub config's 0.9 would swamp the SFT loss (Halo's gpt-oss recipes)
+# Live, frozen attention sinks: the model trains and saves with the sinks vLLM serves. Halo's SFT default
+# (reset_sinks: true) neutralizes them, which shifts every log-prob by about -3 nats against the served model
+# (agent-docs/models/gpt-oss.md), so the adapter spends its steps making up for the missing sinks and is saved
+# without them. Measured before any update on the model's own verified replies: with the default, loss 3.60 and
+# entropy 1.60; with live sinks, loss 0.88 and entropy 0.88, as a model on its own samples should be. Live sinks
+# need FA4, which Blackwell selects.
+reset_sinks: false
+
+# --- Data ---
+dataset:
+- missiekahsay/testwriter-train:sft
+test_size: 0.02
+conversation_field: messages
+reasoning_effort_field: reasoning_effort
+# Harmony, the template the judged eval serves with, renders `thinking` as the analysis channel. Halo's shipped
+# SFT template (gpt-oss-multiturn) drops it. With harmony, a marker that ends on the analysis channel trains the
+# analysis and the final answer as one span, up to <|return|>; system and user stay masked.
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: "assistant<|channel|>analysis<|message|>"
+train_on_completions_only: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]   # experts via Halo's grouped LoRA
+merge_expert_lora_on_save: true
+expert_parallel_size: 1
+
+# --- Sequence and batch ---
+packing: true
+max_length: 12288
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+
+# --- Schedule ---
+num_train_epochs: 2
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 0.05                   # below 1 it is a ratio of all steps; Halo 1.3.0 declares no warmup_ratio
+seed: 42
+
+# --- Saving and logging ---
+output_dir: /tmp/testwriter/sft          # outside the repository; train.sh sets it
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+eval_strategy: epoch
+logging_steps: 5
+report_to: none

@@ -1,0 +1,13 @@
+{
+ "python": "3.12.13",
+ "attempted": 89,
+ "items": 62,
+ "excluded": {
+  "not self-contained": 1,
+  "too few probes": 13,
+  "no mutant": 1,
+  "writes to standard output": 1,
+  "float answer": 11
+ },
+ "items_sha256": "78eaeb024897553ef2fafa59c036a8d4f565c637581c6ce66bc6ba74512908e5"
+}

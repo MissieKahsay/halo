@@ -1,0 +1,55 @@
+[project]
+name = "testwriter"
+version = "0.1.0"
+description = "Items, a scorer and an evaluator for writing unit tests from a contract"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+# the checks: the suite, YAML for the manifest, and the lint gate at the competition repo's ruff
+test = ["pytest>=8", "pyyaml>=6", "ruff==0.9.10"]
+# the general check: building its set (parquet) and scoring IFEval with lm-eval's own checkers
+regress = ["lm-eval[ifeval]==0.4.13", "pyarrow>=17"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["testwriter*"]
+
+# runs/ holds downloaded sources (runs/pkgs), whose own tests are data, never this project's.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Halo's lint gate (its pyproject [tool.ruff] and .github/workflows/lint.yml: `ruff format --check .` and
+# `ruff check .` at ruff 0.9.10), copied so this folder lints the same here and in the competition repo, where
+# this file is the nearest config.
+[tool.ruff]
+target-version = "py312"
+line-length = 119
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = [
+    "E", "F", "I", "W", "UP", "B", "C4", "SIM", "T20", "PLC0415",
+    "D200", "D202", "D210", "D300", "D419", "ERA001",
+]
+ignore = ["E501", "UP038"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402", "T20", "E741", "B007", "B023", "SIM117"]
+# Command-line tools: printing is their interface.
+"infra/*.py" = ["T20"]
+"testwriter/check.py" = ["T20"]
+"testwriter/contamination.py" = ["T20"]
+"testwriter/devset.py" = ["T20"]
+"testwriter/evaluate.py" = ["T20"]
+"testwriter/external.py" = ["T20"]
+"testwriter/regress.py" = ["T20"]
+"testwriter/sft.py" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["testwriter", "tests"]

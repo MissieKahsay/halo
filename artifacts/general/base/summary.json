@@ -1,0 +1,18 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "kind": "regress",
+  "items": "runs/sets/regress.jsonl",
+  "items_sha256": "60653e8c844b4b5201339d8b420499521b8efcf19284e6c63fa6d68638e8a0b6",
+  "n_rows": 4282,
+  "seeds": [
+    0,
+    1
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "elapsed_s": 997.8
+}

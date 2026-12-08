@@ -1,0 +1,71 @@
+{
+  "model": "/mnt/halo/checkpoints/teacher-only/checkpoint-27",
+  "items": "runs/sets/dev.jsonl",
+  "items_sha256": "0e7a8025a64309956e055dba833067979fa5806d580cfce97162c2118b61c1ad",
+  "n_items": 165,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "elapsed_s": 566.6,
+  "mean": {
+    "strict": 0.5844,
+    "kill": 0.8305,
+    "precision": 0.9513,
+    "reward": 0.7613,
+    "format_ok": 1.0
+  },
+  "seed_stdev": {
+    "strict": 0.0009,
+    "kill": 0.0052,
+    "precision": 0.0057,
+    "reward": 0.0072,
+    "format_ok": 0.0
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.5836363636363636,
+      "kill": 0.8351515151515152,
+      "precision": 0.956060606060606,
+      "reward": 0.768329090909091,
+      "format_ok": 1.0
+    },
+    "1": {
+      "strict": 0.5854545454545454,
+      "kill": 0.8248484848484848,
+      "precision": 0.9450212121212122,
+      "reward": 0.75394,
+      "format_ok": 1.0
+    },
+    "2": {
+      "strict": 0.5842424242424242,
+      "kill": 0.8315151515151515,
+      "precision": 0.9528133333333333,
+      "reward": 0.7614975757575758,
+      "format_ok": 1.0
+    }
+  },
+  "strict_by_family": {
+    "bucket": 0.8167,
+    "dedupe_by": 0.595,
+    "longest_run": 0.5467,
+    "mask_digits": 0.67,
+    "mixed_fraction": 0.8283,
+    "page_bounds": 0.9222,
+    "parse_clock": 0.545,
+    "parse_ranges": 0.6917,
+    "title_case": 0.41,
+    "week_number": 0.315
+  },
+  "truncated_share": 0.0,
+  "mixed_group_share": 0.7758,
+  "best_of_n_reward": 0.8506,
+  "mean_completion_tokens": 1651.7
+}

@@ -1,0 +1,7 @@
+$ python -I -m testwriter.contamination --rows runs/sft/student-r1.jsonl --items runs/sets/test.jsonl runs/sets/dev.jsonl runs/sets/fresh-10000000.jsonl runs/sets/external-stdlib.jsonl runs/sets/external-humanevalplus.jsonl runs/sets/code/code-dev.jsonl runs/sets/code/code-test.jsonl --with-reasoning --out runs/contamination-final/sft.json
+1542 rows against 1095 eval items (reasoning included)
+  largest ngram13: 0.0 at None
+  largest jaccard: 0.0346 at {'row': 11, 'eval': 'week_number-3000021'}
+  hits: {'exact': 0, 'ngram13': 0, 'jaccard': 0, 'structural': 0}
+elapsed 3 s
+exit 0

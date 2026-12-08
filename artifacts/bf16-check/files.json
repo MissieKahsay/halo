@@ -1,0 +1,82 @@
+{
+  "openai/gpt-oss-20b": {
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "files": {
+      "model-00000-of-00002.safetensors": {
+        "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+        "hub_lfs_sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+        "match": true
+      },
+      "model-00001-of-00002.safetensors": {
+        "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+        "hub_lfs_sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+        "match": true
+      },
+      "model-00002-of-00002.safetensors": {
+        "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+        "hub_lfs_sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+        "match": true
+      },
+      "model.safetensors.index.json": {
+        "sha256": "0e085b977c4c9942f85938828e8c989ed7d5cdabf852e4da6a67c116cd502cd1",
+        "hub_lfs_sha256": null,
+        "match": true
+      }
+    }
+  },
+  "unsloth/gpt-oss-20b-BF16": {
+    "revision": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e",
+    "files": {
+      "model-00001-of-00009.safetensors": {
+        "sha256": "dc729189133161b61e287dd7bdec06afc2b7f77ed1820ca53eda0553fa742230",
+        "hub_lfs_sha256": "dc729189133161b61e287dd7bdec06afc2b7f77ed1820ca53eda0553fa742230",
+        "match": true
+      },
+      "model-00002-of-00009.safetensors": {
+        "sha256": "a4708b3da84cd7d559f5cd2eb9d0d13466ae1ccd90fdee8295d9ec3d8748582c",
+        "hub_lfs_sha256": "a4708b3da84cd7d559f5cd2eb9d0d13466ae1ccd90fdee8295d9ec3d8748582c",
+        "match": true
+      },
+      "model-00003-of-00009.safetensors": {
+        "sha256": "96031fa4efe1e880b2f17ac4352c3a2d251129d8140d122b9e8649a2d45c51d2",
+        "hub_lfs_sha256": "96031fa4efe1e880b2f17ac4352c3a2d251129d8140d122b9e8649a2d45c51d2",
+        "match": true
+      },
+      "model-00004-of-00009.safetensors": {
+        "sha256": "46e221c089ddcbacd6f4495a2dfccea2206cb8b21795ea868415125e9fb8139e",
+        "hub_lfs_sha256": "46e221c089ddcbacd6f4495a2dfccea2206cb8b21795ea868415125e9fb8139e",
+        "match": true
+      },
+      "model-00005-of-00009.safetensors": {
+        "sha256": "f223ae981c1c8f4925334b8e0954ce78a613b0602d3eba28ea73f0146c9d73f3",
+        "hub_lfs_sha256": "f223ae981c1c8f4925334b8e0954ce78a613b0602d3eba28ea73f0146c9d73f3",
+        "match": true
+      },
+      "model-00006-of-00009.safetensors": {
+        "sha256": "bf0e3a0ccf931369e3ebe77f1f6d0a1781d739d6cb1dfed7c54fedda3f94fe18",
+        "hub_lfs_sha256": "bf0e3a0ccf931369e3ebe77f1f6d0a1781d739d6cb1dfed7c54fedda3f94fe18",
+        "match": true
+      },
+      "model-00007-of-00009.safetensors": {
+        "sha256": "51a3ad356e1a0d63de63f78975caf1a129d7d29bc00a7614de652aff7a4c57b0",
+        "hub_lfs_sha256": "51a3ad356e1a0d63de63f78975caf1a129d7d29bc00a7614de652aff7a4c57b0",
+        "match": true
+      },
+      "model-00008-of-00009.safetensors": {
+        "sha256": "07a2d79388f1f6f1bebac3d03216b6ac47c2bf498640ab54ac8c15beb629847f",
+        "hub_lfs_sha256": "07a2d79388f1f6f1bebac3d03216b6ac47c2bf498640ab54ac8c15beb629847f",
+        "match": true
+      },
+      "model-00009-of-00009.safetensors": {
+        "sha256": "6c1951ff65d233bcb7f50485d294cced6497b8e0d9707f57087912fc2352492e",
+        "hub_lfs_sha256": "6c1951ff65d233bcb7f50485d294cced6497b8e0d9707f57087912fc2352492e",
+        "match": true
+      },
+      "model.safetensors.index.json": {
+        "sha256": "bb72789eabdd4253264b146ad5a1f98d3ac215e214c942e563e756357e044f74",
+        "hub_lfs_sha256": null,
+        "match": true
+      }
+    }
+  }
+}

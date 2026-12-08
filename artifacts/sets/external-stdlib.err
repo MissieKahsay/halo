@@ -1,0 +1,30 @@
+calendar.monthrange: not self-contained: reads FEBRUARY, bound nowhere in the module
+difflib.IS_LINE_JUNK: too few probes: 12 probe inputs, fewer than 20
+difflib.context_diff: too few probes: 0 probe inputs, fewer than 20
+difflib.ndiff: too few probes: 0 probe inputs, fewer than 20
+difflib.restore: too few probes: 0 probe inputs, fewer than 20
+difflib.unified_diff: too few probes: 0 probe inputs, fewer than 20
+email.utils.decode_rfc2231: too few probes: 8 probe inputs, fewer than 20
+email.utils.parseaddr: too few probes: 14 probe inputs, fewer than 20
+email.utils.unquote: too few probes: 9 probe inputs, fewer than 20
+heapq.merge: too few probes: 0 probe inputs, fewer than 20
+posixpath.normcase: no mutant: external {}: no mutant differs from the reference on a probe input
+shlex.split: writes to standard output: its closure calls print
+statistics.correlation: too few probes: 0 probe inputs, fewer than 20
+statistics.covariance: too few probes: 0 probe inputs, fewer than 20
+statistics.fmean: float answer: a probe's answer is or holds a float
+statistics.geometric_mean: float answer: a probe's answer is or holds a float
+statistics.harmonic_mean: float answer: a probe's answer is or holds a float
+statistics.linear_regression: too few probes: 0 probe inputs, fewer than 20
+statistics.mean: float answer: a probe's answer is or holds a float
+statistics.median: float answer: a probe's answer is or holds a float
+statistics.median_grouped: float answer: a probe's answer is or holds a float
+statistics.pstdev: float answer: a probe's answer is or holds a float
+statistics.pvariance: float answer: a probe's answer is or holds a float
+statistics.quantiles: float answer: a probe's answer is or holds a float
+statistics.stdev: float answer: a probe's answer is or holds a float
+statistics.variance: float answer: a probe's answer is or holds a float
+urllib.parse.unquote_to_bytes: too few probes: 0 probe inputs, fewer than 20
+real 1842.79
+user 12606.21
+sys 92.61

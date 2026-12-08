@@ -1,0 +1,3 @@
+gpt-oss-harmony.jinja: copied unchanged from whitecircle/halo v1.3.0 (14a6ce31), jinja-templates/gpt-oss/, under
+the Halo License (Apache-2.0 with White Circle's supplemental terms: the repository's LICENSE).
+It is the template Halo's vLLM image serves gpt-oss with; the judges' rerun uses the same file from the checkout.

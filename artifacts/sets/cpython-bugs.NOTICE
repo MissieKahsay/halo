@@ -1,0 +1,12 @@
+cpython-bugs.jsonl: notice
+
+Each row's `source` is an earlier version of a function of CPython's standard library, taken from CPython's git
+history (github.com/python/cpython, tags v3.0 to v3.12.13) at the parent of the commit the row names (`sha`, `date`,
+`subject`, `issue`). Python is distributed under the PSF License Agreement; CPython 3.12.13's LICENSE file, which
+holds that agreement, PSF's notice of copyright and the licenses from Python's earlier history, is reproduced in full
+in external-stdlib.NOTICE beside this file.
+
+What changed: each function was re-printed from Python's syntax tree, with its docstring removed, by
+testwriter/infra/cpython_bugs.py under Python 3.12.13. A row is kept when the old function runs in the 3.12.13
+item's closure and answers differently from the 3.12.13 function on at least one of the item's probe inputs; the
+other fields record how many probe inputs differ and one example.

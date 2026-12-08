@@ -1,0 +1,63 @@
+{
+  "model": "m",
+  "items": "/mnt/halo/evals/external/openai_gpt-oss-20b/items.jsonl",
+  "items_sha256": "b31795ee55004690eab9ebb6b946b93e5bd0df9f90523deadc797c00c70c532d",
+  "n_items": 131,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "base_url": "http://localhost:8000/v1",
+  "elapsed_s": 74.3,
+  "mean": {
+    "strict": 0.0931,
+    "kill": 0.9219,
+    "precision": 0.7456,
+    "reward": 0.5706,
+    "format_ok": 0.9949
+  },
+  "seed_stdev": {
+    "strict": 0.0039,
+    "kill": 0.0159,
+    "precision": 0.0196,
+    "reward": 0.0227,
+    "format_ok": 0.0044
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.09754045801526717,
+      "kill": 0.9039679389312977,
+      "precision": 0.7233916030534351,
+      "reward": 0.5454717557251908,
+      "format_ok": 0.9923664122137404
+    },
+    "1": {
+      "strict": 0.09083969465648856,
+      "kill": 0.9341022900763358,
+      "precision": 0.7604229007633588,
+      "reward": 0.5895854961832061,
+      "format_ok": 0.9923664122137404
+    },
+    "2": {
+      "strict": 0.09083969465648856,
+      "kill": 0.9277137404580152,
+      "precision": 0.7529992366412214,
+      "reward": 0.576724427480916,
+      "format_ok": 1.0
+    }
+  },
+  "strict_by_family": {
+    "external": 0.0931
+  },
+  "truncated_share": 0.0,
+  "mixed_group_share": 0.8779,
+  "best_of_n_reward": 0.6823,
+  "mean_completion_tokens": 1968.1
+}

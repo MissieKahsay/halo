@@ -1,0 +1,73 @@
+{
+  "model": "m",
+  "items": "/mnt/halo/evals/test-h100/test.jsonl",
+  "items_sha256": "7a10c06733b8324c6409df2325a71f054206442adb7a082f4c1c8ec46948d05e",
+  "n_items": 297,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384,
+    "reasoning_effort": "medium"
+  },
+  "base_url": "http://localhost:8000/v1",
+  "elapsed_s": 1193.1,
+  "mean": {
+    "strict": 0.7704,
+    "kill": 0.8544,
+    "precision": 0.9616,
+    "reward": 0.8326,
+    "format_ok": 0.9776
+  },
+  "seed_stdev": {
+    "strict": 0.0176,
+    "kill": 0.0043,
+    "precision": 0.0052,
+    "reward": 0.004,
+    "format_ok": 0.0039
+  },
+  "per_seed": {
+    "0": {
+      "strict": 0.7645720538720538,
+      "kill": 0.8511040404040404,
+      "precision": 0.9556276094276094,
+      "reward": 0.8281488215488215,
+      "format_ok": 0.9730639730639731
+    },
+    "1": {
+      "strict": 0.7901612794612795,
+      "kill": 0.852787542087542,
+      "precision": 0.9649468013468013,
+      "reward": 0.83583265993266,
+      "format_ok": 0.9797979797979798
+    },
+    "2": {
+      "strict": 0.7565286195286195,
+      "kill": 0.8592222222222222,
+      "precision": 0.9641653198653198,
+      "reward": 0.8337484848484848,
+      "format_ok": 0.9797979797979798
+    }
+  },
+  "strict_by_family": {
+    "bucket": 0.9136,
+    "compare_versions": 0.9019,
+    "dedupe_by": 0.8802,
+    "longest_run": 0.8506,
+    "mask_digits": 0.7667,
+    "mixed_fraction": 0.8148,
+    "page_bounds": 0.9198,
+    "parse_clock": 0.6258,
+    "parse_ranges": 0.7185,
+    "title_case": 0.7198,
+    "week_number": 0.363
+  },
+  "truncated_share": 0.0202,
+  "mixed_group_share": 0.6801,
+  "best_of_n_reward": 0.8983,
+  "mean_completion_tokens": 4732
+}
